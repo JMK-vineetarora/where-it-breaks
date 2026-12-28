@@ -1,0 +1,489 @@
+{
+ "note": "Classic problems, each written as a story, with the answer its source gives. 'within' says how the source rounded.",
+ "sources": {
+  "monty": {
+   "title": "Wikipedia, Monty Hall problem",
+   "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+  },
+  "rosenthal": {
+   "title": "Rosenthal, Monty Hall, Monty Fall, Monty Crawl (2008)",
+   "url": "https://www.probability.ca/jeff/writing/montyfall.pdf"
+  },
+  "prisoners": {
+   "title": "Wikipedia, Three prisoners problem",
+   "url": "https://en.wikipedia.org/wiki/Three_prisoners_problem"
+  },
+  "bertrand": {
+   "title": "Wikipedia, Bertrand’s box paradox",
+   "url": "https://en.wikipedia.org/wiki/Bertrand%27s_box_paradox"
+  },
+  "children": {
+   "title": "Wikipedia, Boy or girl paradox",
+   "url": "https://en.wikipedia.org/wiki/Boy_or_girl_paradox"
+  },
+  "gigerenzer": {
+   "title": "Gigerenzer et al., Helping Doctors and Patients Make Sense of Health Statistics (2007)",
+   "url": "https://www.stat.berkeley.edu/~aldous/157/Papers/health_stats.pdf"
+  },
+  "base": {
+   "title": "Wikipedia, Base rate fallacy",
+   "url": "https://en.wikipedia.org/wiki/Base_rate_fallacy"
+  },
+  "cab": {
+   "title": "Tversky and Kahneman’s cab problem, as given in Memory & Cognition",
+   "url": "https://link.springer.com/content/pdf/10.3758/BF03193583.pdf"
+  },
+  "newton": {
+   "title": "MathWorld, Newton-Pepys problem",
+   "url": "https://mathworld.wolfram.com/Newton-PepysProblem.html"
+  },
+  "mere": {
+   "title": "Utah State University, The Dice Problem",
+   "url": "https://www.usu.edu/math/schneit/StatsHistory/ProbabilityPrompts/Dice"
+  },
+  "birthday": {
+   "title": "Harvey Mudd College Math Fun Facts, Birthday Problem",
+   "url": "https://math.hmc.edu/funfacts/?p=206"
+  },
+  "chuck": {
+   "title": "Wikipedia, Chuck-a-luck",
+   "url": "https://en.wikipedia.org/wiki/Chuck-a-luck"
+  },
+  "dice": {
+   "title": "Portland State University, Probability: Dice",
+   "url": "https://www.pdx.edu/tutoring/sites/www.pdx.edu.tutoring/files/Probability%20-%20Dice_0.pdf"
+  },
+  "simpson": {
+   "title": "Bonovas and Piovani, Simpson’s Paradox in Clinical Research (2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960320"
+  },
+  "points": {
+   "title": "Utah State University, The Problem of Points",
+   "url": "https://www.usu.edu/math/schneit/StatsHistory/ProbabilityPrompts/Points"
+  },
+  "pascal": {
+   "title": "On the evolution of the concept of probability (2026)",
+   "url": "https://arxiv.org/pdf/2606.00102"
+  }
+ },
+ "problems": [
+  {
+   "name": "Monty Hall: switching wins",
+   "program": [
+    "pick car from 3",
+    "pick you from {1}",
+    "pick host from 3 avoiding you, car",
+    "ask you != car"
+   ],
+   "published": "2/3",
+   "within": "exact",
+   "source": "monty"
+  },
+  {
+   "name": "Monty Hall with a host who doesn’t know: switching wins",
+   "program": [
+    "pick car from 3",
+    "pick you from {1}",
+    "pick host from 3 avoiding you",
+    "keep host != car",
+    "ask you != car"
+   ],
+   "published": "1/2",
+   "within": "exact",
+   "source": "rosenthal"
+  },
+  {
+   "name": "Monty Hall with a host who prefers one door, and opens it",
+   "program": [
+    "pick car from 3",
+    "pick you from {1}",
+    "pick host from 3 avoiding you, car lowest",
+    "keep host == 2",
+    "ask you != car"
+   ],
+   "published": "1/2",
+   "within": "exact",
+   "source": "monty"
+  },
+  {
+   "name": "Five doors, and the host opens three: switching wins",
+   "program": [
+    "pick car from 5",
+    "pick you from {1}",
+    "pick one from 5 avoiding you, car",
+    "pick two from 5 avoiding you, car, one",
+    "pick three from 5 avoiding you, car, one, two",
+    "ask you != car"
+   ],
+   "published": "4/5",
+   "within": "exact",
+   "source": "monty"
+  },
+  {
+   "name": "Three prisoners: the one who asked is pardoned",
+   "program": [
+    "pick pardoned from {a, b, c}",
+    "pick asker from {a}",
+    "pick named from {a, b, c} avoiding pardoned, asker",
+    "keep named == b",
+    "ask pardoned == a"
+   ],
+   "published": "1/3",
+   "within": "exact",
+   "source": "prisoners"
+  },
+  {
+   "name": "Three prisoners: the one nobody mentioned is pardoned",
+   "program": [
+    "pick pardoned from {a, b, c}",
+    "pick asker from {a}",
+    "pick named from {a, b, c} avoiding pardoned, asker",
+    "keep named == b",
+    "ask pardoned == c"
+   ],
+   "published": "2/3",
+   "within": "exact",
+   "source": "prisoners"
+  },
+  {
+   "name": "Bertrand’s box: the other coin is gold too",
+   "program": [
+    "pick box from {gold_gold, gold_silver, silver_silver}",
+    "pick drawer from 2",
+    "keep box == gold_gold or (box == gold_silver and drawer == 1)",
+    "ask box == gold_gold"
+   ],
+   "published": "2/3",
+   "within": "exact",
+   "source": "bertrand"
+  },
+  {
+   "name": "Two children, the older is a boy: both are",
+   "program": [
+    "pick first from {boy, girl}",
+    "pick second from {boy, girl}",
+    "keep first == boy",
+    "ask first == boy and second == boy"
+   ],
+   "published": "1/2",
+   "within": "exact",
+   "source": "children"
+  },
+  {
+   "name": "Two children, at least one a boy: both are",
+   "program": [
+    "pick first from {boy, girl}",
+    "pick second from {boy, girl}",
+    "keep first == boy or second == boy",
+    "ask first == boy and second == boy"
+   ],
+   "published": "1/3",
+   "within": "exact",
+   "source": "children"
+  },
+  {
+   "name": "Two children, one seen by chance is a boy: both are",
+   "program": [
+    "pick first from {boy, girl}",
+    "pick second from {boy, girl}",
+    "pick seen from 2",
+    "keep (seen == 1 and first == boy) or (seen == 2 and second == boy)",
+    "ask first == boy and second == boy"
+   ],
+   "published": "1/2",
+   "within": "exact",
+   "source": "children"
+  },
+  {
+   "name": "A positive mammogram: she has cancer",
+   "program": [
+    "pick sick chance 1%",
+    "pick positive chance 90% if sick else 9%",
+    "keep positive",
+    "ask sick"
+   ],
+   "published": "1/10",
+   "within": "1 point",
+   "source": "gigerenzer"
+  },
+  {
+   "name": "An infection 40% have, 5% false alarms: a positive is right",
+   "program": [
+    "pick sick chance 40%",
+    "pick positive chance 1 if sick else 5%",
+    "keep positive",
+    "ask sick"
+   ],
+   "published": "93%",
+   "within": "1 point",
+   "source": "base"
+  },
+  {
+   "name": "The same test when 2% have it",
+   "program": [
+    "pick sick chance 2%",
+    "pick positive chance 1 if sick else 5%",
+    "keep positive",
+    "ask sick"
+   ],
+   "published": "29%",
+   "within": "half a point",
+   "source": "base"
+  },
+  {
+   "name": "A breathalyser with 5% false alarms, 1 driver in 1,000 drunk",
+   "program": [
+    "pick sick chance 1/1000",
+    "pick positive chance 1 if sick else 5%",
+    "keep positive",
+    "ask sick"
+   ],
+   "published": "2%",
+   "within": "half a point",
+   "source": "base"
+  },
+  {
+   "name": "A 99% face scanner, 100 terrorists in a million people",
+   "program": [
+    "pick sick chance 100/1000000",
+    "pick positive chance 99% if sick else 1%",
+    "keep positive",
+    "ask sick"
+   ],
+   "published": "99/10098",
+   "within": "exact",
+   "source": "base"
+  },
+  {
+   "name": "The cab problem: the cab really was blue",
+   "program": [
+    "pick blue chance 15%",
+    "pick says_blue chance 80% if blue else 20%",
+    "keep says_blue",
+    "ask blue"
+   ],
+   "published": "41%",
+   "within": "half a point",
+   "source": "cab"
+  },
+  {
+   "name": "Newton and Pepys: a six in 6 dice",
+   "program": [
+    "count sixes in 6 tries chance 1/6",
+    "ask sixes >= 1"
+   ],
+   "published": "0.6651",
+   "within": "4 decimals",
+   "source": "newton"
+  },
+  {
+   "name": "Newton and Pepys: two sixes in 12 dice",
+   "program": [
+    "count sixes in 12 tries chance 1/6",
+    "ask sixes >= 2"
+   ],
+   "published": "0.6187",
+   "within": "4 decimals",
+   "source": "newton"
+  },
+  {
+   "name": "Newton and Pepys: three sixes in 18 dice",
+   "program": [
+    "count sixes in 18 tries chance 1/6",
+    "ask sixes >= 3"
+   ],
+   "published": "0.5973",
+   "within": "4 decimals",
+   "source": "newton"
+  },
+  {
+   "name": "De Méré’s first bet: a six in 4 rolls",
+   "program": [
+    "count sixes in 4 tries chance 1/6",
+    "ask sixes >= 1"
+   ],
+   "published": "0.5177",
+   "within": "4 decimals",
+   "source": "mere"
+  },
+  {
+   "name": "De Méré’s second bet: a double six in 24 rolls",
+   "program": [
+    "count sixes in 24 tries chance 1/36",
+    "ask sixes >= 1"
+   ],
+   "published": "0.4914",
+   "within": "4 decimals",
+   "source": "mere"
+  },
+  {
+   "name": "23 people: two share a birthday",
+   "program": [
+    "count days different in 23 picks from 365",
+    "ask days < 23"
+   ],
+   "published": "50%",
+   "within": "1 point",
+   "source": "birthday"
+  },
+  {
+   "name": "30 people: two share a birthday",
+   "program": [
+    "count days different in 30 picks from 365",
+    "ask days < 30"
+   ],
+   "published": "70%",
+   "within": "1 point",
+   "source": "birthday"
+  },
+  {
+   "name": "41 people: two share a birthday",
+   "program": [
+    "count days different in 41 picks from 365",
+    "ask days < 41"
+   ],
+   "published": "90%",
+   "within": "1 point",
+   "source": "birthday"
+  },
+  {
+   "name": "47 people: two share a birthday",
+   "program": [
+    "count days different in 47 picks from 365",
+    "ask days < 47"
+   ],
+   "published": "95%",
+   "within": "1 point",
+   "source": "birthday"
+  },
+  {
+   "name": "Chuck-a-luck: exactly one die matches",
+   "program": [
+    "count matches in 3 tries chance 1/6",
+    "ask matches == 1"
+   ],
+   "published": "75/216",
+   "within": "exact",
+   "source": "chuck"
+  },
+  {
+   "name": "Chuck-a-luck: exactly two match",
+   "program": [
+    "count matches in 3 tries chance 1/6",
+    "ask matches == 2"
+   ],
+   "published": "15/216",
+   "within": "exact",
+   "source": "chuck"
+  },
+  {
+   "name": "Chuck-a-luck: all three match",
+   "program": [
+    "count matches in 3 tries chance 1/6",
+    "ask matches == 3"
+   ],
+   "published": "1/216",
+   "within": "exact",
+   "source": "chuck"
+  },
+  {
+   "name": "Chuck-a-luck: any triple",
+   "program": [
+    "pick x from 6",
+    "pick y from 6",
+    "pick z from 6",
+    "ask x == y and y == z"
+   ],
+   "published": "6/216",
+   "within": "exact",
+   "source": "chuck"
+  },
+  {
+   "name": "Chuck-a-luck: the total is under 8 or over 12",
+   "program": [
+    "pick x from 6",
+    "pick y from 6",
+    "pick z from 6",
+    "ask x + y + z < 8 or x + y + z > 12"
+   ],
+   "published": "91/216",
+   "within": "exact",
+   "source": "chuck"
+  },
+  {
+   "name": "A six somewhere in two dice",
+   "program": [
+    "pick x from 6",
+    "pick y from 6",
+    "ask x == 6 or y == 6"
+   ],
+   "published": "11/36",
+   "within": "exact",
+   "source": "dice"
+  },
+  {
+   "name": "A six somewhere in three dice",
+   "program": [
+    "pick x from 6",
+    "pick y from 6",
+    "pick z from 6",
+    "ask x == 6 or y == 6 or z == 6"
+   ],
+   "published": "91/216",
+   "within": "exact",
+   "source": "dice"
+  },
+  {
+   "name": "Kidney stones: open surgery works, overall",
+   "program": [
+    "pick large chance 263/350",
+    "pick works chance 192/263 if large else 81/87",
+    "ask works"
+   ],
+   "published": "273/350",
+   "within": "exact",
+   "source": "simpson"
+  },
+  {
+   "name": "Kidney stones: the keyhole method works, overall",
+   "program": [
+    "pick large chance 80/350",
+    "pick works chance 55/80 if large else 234/270",
+    "ask works"
+   ],
+   "published": "289/350",
+   "within": "exact",
+   "source": "simpson"
+  },
+  {
+   "name": "Pascal’s game to 3, stopped at 2-1: the leader would win",
+   "program": [
+    "count wins in 2 tries chance 1/2",
+    "ask wins >= 1"
+   ],
+   "published": "3/4",
+   "within": "exact",
+   "source": "pascal"
+  },
+  {
+   "name": "Paccioli’s game to 6, stopped at 5-3: the leader would win",
+   "program": [
+    "count wins in 3 tries chance 1/2",
+    "ask wins >= 1"
+   ],
+   "published": "7/8",
+   "within": "exact",
+   "source": "points"
+  },
+  {
+   "name": "A game to 4, stopped at 3-0: the leader would win",
+   "program": [
+    "count wins in 4 tries chance 1/2",
+    "ask wins >= 1"
+   ],
+   "published": "15/16",
+   "within": "exact",
+   "source": "points"
+  }
+ ]
+}
