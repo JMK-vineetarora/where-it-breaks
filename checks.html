@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it’s checked – Where It Breaks</title>
+<meta name="description" content="37 classic problems, a slow audit of the search, two separate engines, and 40 sentences from strangers. Most of it runs in your browser.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="checks">
+<header>
+  <a class="name" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--blue)" d="M1 1h9v9H1zM11.500 1h9v9h-9zM22 1h9v9h-9zM1 11.500h9v9H1zM22 11.500h9v9h-9zM1 22h9v9H1zM11.500 22h9v9h-9zM22 22h9v9h-9z"/><path fill="var(--break-hi)" d="M11.500 11.500h9v6l-3 3h-6z"/></svg>Where It Breaks</a>
+  <nav aria-label="Site"><a href="index.html">Test a rule</a><a href="https://github.com/jmk-vineetarora/where-it-breaks">Code</a></nav>
+  <h1 class="big">If something is going to tell you you’re wrong, it had better be right.</h1>
+  <p>The first two checks are running in your browser now. The others come with the command that repeats them.</p>
+</header>
+
+<main>
+  <section aria-labelledby="h-classics">
+    <div><h2 id="h-classics">Old problems with known answers</h2>
+      <p>Each is written in the same four steps as your rule, run by the same engine, and compared with the answer its source gives. Press one to read its story.</p>
+      <p class="lead" id="classics-result" aria-live="polite">Running…</p></div>
+    <ul class="rows-list" id="classics"></ul>
+  </section>
+
+  <section aria-labelledby="h-nearest">
+    <div><h2 id="h-nearest">Is the nearest break really the nearest?</h2>
+      <p>Each rule here is claimed over random parts of its map, a new set every time you load this page. Then every case is judged again with ordinary arithmetic, and distances are walked one step at a time. The search has to agree.</p>
+      <p class="lead" id="nearest-result" aria-live="polite">Running…</p></div>
+    <ul class="rows-list" id="nearest"></ul>
+  </section>
+
+  <section aria-labelledby="h-engines">
+    <div><h2 id="h-engines">Two engines that share no code</h2>
+      <p>The one in this page keeps a list of everything that could have happened so far. The other, in Python, follows every path to its end on its own, adds tries one at a time, and counts birthdays by a different formula. A script makes up random stories and gives each one to both.</p></div>
+    <div><p class="lead" id="engines-result"></p>
+      <p id="engines-detail"></p>
+      <pre class="program" id="engines-command"></pre></div>
+  </section>
+
+  <section aria-labelledby="h-reader">
+    <div><h2 id="h-reader">Reading what people actually write</h2>
+      <p>These 40 sentences come from 40 public pages: forums, game boards, blogs, lessons. They were collected after the built-in reader was finished, and what each one means was written down before it was run.</p>
+      <p class="lead" id="reader-result"></p>
+      <div class="strip" id="reader-strip" aria-hidden="true"></div>
+      <p>That was its first and only try. The reader has since been improved with what it missed, so running the new one on the same 40 would prove nothing. To repeat the score with the old one:</p>
+      <pre class="program">node reference/score.mjs</pre>
+      <p>Declining is by design. A story that means something else is worse than no story.</p></div>
+    <div id="reader"></div>
+  </section>
+
+  <section aria-labelledby="h-not">
+    <div><h2 id="h-not">What this doesn’t show</h2></div>
+    <div class="plainly">
+      <p><b>That people learn more from it.</b> No learner study has been run. The fair rival isn’t a lecture. It’s teaching with whole numbers of people, which already works well for medical tests. The question would be whether breaking your own rule helps in a story you haven’t met. By simulation, seeing a 10-point difference reliably would take about 140 people, and a 7-point difference about 300.</p>
+      <p><b>That a rule that holds is proved.</b> “It holds” means it held in every case on the map. The numbers between those cases weren’t tried.</p>
+      <p><b>That it can read everything.</b> The language covers chance: picks, counts, and what you find out along the way. It has no room for causes, averages, or anything without a number behind it, and it says so.</p>
+    </div>
+  </section>
+</main>
+<footer><span>Built by Vineet Arora for ConstructEd 2026.</span><a href="index.html">Test a rule</a><a href="https://github.com/jmk-vineetarora/where-it-breaks">Code, MIT licence</a></footer>
+<script type="module" src="src/checks-page.js"></script>
+</body>
+</html>

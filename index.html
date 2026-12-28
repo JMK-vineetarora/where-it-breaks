@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where It Breaks</title>
+<meta name="description" content="Right answers hide wrong ideas. Type a rule you believe, and exact code finds the nearest case that breaks it.">
+<meta property="og:title" content="Where It Breaks">
+<meta property="og:description" content="Right answers hide wrong ideas. Type a rule you believe, and exact code finds the nearest case that breaks it.">
+<meta property="og:image" content="https://jmk-vineetarora.github.io/where-it-breaks/docs/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cmu-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<div class="bench" id="bench">
+  <a class="name" href="#bench"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--blue)" d="M1 1h9v9H1zM11.500 1h9v9h-9zM22 1h9v9h-9zM1 11.500h9v9H1zM22 11.500h9v9h-9zM1 22h9v9H1zM11.500 22h9v9h-9zM22 22h9v9h-9z"/><path fill="var(--break-hi)" d="M11.500 11.500h9v6l-3 3h-6z"/></svg>Where It Breaks</a>
+  <nav aria-label="Site"><a href="#own">Test your own rule</a><a href="checks.html">How it’s checked</a><a href="https://github.com/jmk-vineetarora/where-it-breaks">Code</a></nav>
+  <section class="claim" id="claim" hidden></section>
+  <section class="story" id="story" aria-label="Your rule as a story" hidden></section>
+  <section class="world" id="world" aria-label="What happens">
+    <div id="map"></div>
+    <div class="crowd" id="crowd" hidden></div>
+  </section>
+  <section class="turn" id="turn"><noscript>This page runs the maths in your browser, so it needs JavaScript.</noscript></section>
+</div>
+
+<section class="below trail" id="trail" hidden></section>
+
+<section class="below" id="own">
+  <div class="shelf-in">
+    <form id="own-form">
+      <h2>Test a rule of your own</h2>
+      <p>Anything you believe about chance, as long as it covers more than one case. Write it the way you’d say it.</p>
+      <textarea id="own-text" rows="2" maxlength="300" placeholder="The longer I go without a win, the…" aria-label="A rule you believe"></textarea>
+      <button class="go">Test this rule</button>
+      <div class="class">
+        <h3>With a class</h3>
+        <p>Ask everyone to write down a rule before the lesson. They test it here and bring back “How your idea changed”.<span id="class-link"> You can also send a link that opens on a rule you choose, <a href="?rule=If%20an%20AI%20detector%20is%2090%25%20accurate%2C%2090%25%20of%20the%20students%20it%20flags%20used%20AI.">like this one</a>.</span></p>
+      </div>
+    </form>
+    <div>
+      <h2>Or start from one people often have</h2>
+      <ul class="beliefs" id="beliefs"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="below inside">
+  <h2>Nobody is asked to trust an answer</h2>
+  <div class="cols3">
+    <div><h3>Your sentence becomes a program</h3><p>Four kinds of step: pick, count, keep, ask. The English you read is printed from the program, so what you tick is what runs. This is the one on the bench now:</p><pre class="program" id="program" tabindex="0" role="region" aria-label="The story on the bench, as a program"></pre></div>
+    <div><h3>Every case is counted, not sampled</h3><p>The engine goes through every way a story can go and adds the chances up as exact fractions. There’s no simulation, no rounding until the last moment, and no AI.</p></div>
+    <div><h3>The nearest break is found, not remembered</h3><p>Code walks a ladder of familiar numbers and three kinds of one-step change to the story, then ranks what breaks. The first break shown is the simplest one. When your rule holds, it looks one step outside what you claimed.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><span>Built by Vineet Arora for ConstructEd 2026.</span><a href="checks.html">How it’s checked</a><a href="https://github.com/jmk-vineetarora/where-it-breaks">Code, MIT licence</a><span>Nothing you type is stored.</span></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
